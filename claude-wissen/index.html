@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache">
 <title>1000+ Stunden Claude-Wissen · Board</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -61,7 +61,8 @@ html,body{margin:0;height:100%;overflow:hidden}
 #vp.edit [data-eid]:hover{outline:2px dashed #4262FF;outline-offset:6px;cursor:move}
 .sel{outline:3px solid #4262FF!important;outline-offset:6px}
 [contenteditable]{outline:2px solid #6631d7!important;cursor:text;background:rgba(102,49,215,.06)}
-#vp.grab{cursor:grabbing!important}
+#vp.grab{cursor:grabbing!important}#vp.panready{cursor:grab!important}
+.ver{position:fixed;left:16px;bottom:16px;font:500 11px 'IBM Plex Mono';color:#b0b0b8}
 #vp.pen{cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 48 48'><path d='M10 38l4-12 20-20 8 8-20 20zM30 10l8 8' fill='%23ffffff' stroke='%236631d7' stroke-width='3' stroke-linejoin='round'/></svg>") 2 26,crosshair}
 .tools .pen-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#6631d7;margin-left:2px}</style></head><body>
 <div id="vp"><div id="world"><div id="map"><div data-nav="Start" id="start" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:48px;margin:0 auto;width:2000px">
@@ -113,6 +114,7 @@ html,body{margin:0;height:100%;overflow:hidden}
 <div class="ui top"><div class="logo">J</div>1000+ Stunden Claude-Wissen<span style="color:#999;font-weight:500">· Board</span></div>
 <div class="ui tools"><button data-m="cursor" class="on" onclick="setMode('cursor')" title="Zeiger (V) · Rechtsklick halten = verschieben"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="#161616" stroke-width="4" stroke-linejoin="round"><path d="M12 6v32l9-9 6 13 5-2-6-13h12z"/></svg></button><button data-m="edit" onclick="setMode('edit')" title="Bearbeiten (E): ziehen = verschieben, Doppelklick = Text, Entf = löschen"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="#161616" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="32" height="32" rx="4" stroke-dasharray="6 5"/><path d="M20 24h8M24 20v8"/></svg></button><button data-m="pen" onclick="setMode('pen')" title="Lila Stift (P) · Strg+Z rückgängig"><svg width="20" height="20" viewBox="0 0 48 48" fill="none" stroke="#6631d7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 38l4-12 20-20 8 8-20 20zM30 10l8 8"/></svg></button><button onclick="fit()" title="Alles zeigen (0)">⤢</button><button onclick="go(0)" title="Start">⌂</button><button onclick="resetEdits()" title="Änderungen zurücksetzen">↺</button></div>
 <div class="ui zoom"><button onclick="zoomOut()">−</button><span id="zl">100%</span><button onclick="zoomIn()">+</button><button onclick="fit()" title="Alles zeigen">⤢</button></div>
+<div class="ui ver">v3 · Rechtsklick/Leertaste + ziehen = verschieben</div>
 <script>function LINKS_FN(){
 const L=[["start", "b", "prof", "t", "#D7261E", 1], ["prof", "b", "j1", "t", "#D7261E", 1], ["j1", "b", "j2", "t", "#D7261E", 1], ["j2", "b", "j3", "t", "#5B8DEF", 0], ["j3", "b", "banner", "t", "#5B8DEF", 0], ["banner", "b", "p1", "t", "#D7261E", 1], ["p1", "b", "c1a", "t", "#D7261E", 1], ["c1a", "b", "c1b", "t", "#D7261E", 1], ["c1b", "b", "c1c", "t", "#D7261E", 1], ["c1c", "b", "c1d", "t", "#5B8DEF", 0], ["c1d", "b", "pain2", "t", "#5B8DEF", 0], ["banner", "b", "p2", "t", "#D7261E", 1], ["p2", "b", "c2a", "t", "#D7261E", 1], ["c2a", "b", "c2b", "t", "#D7261E", 1], ["c2b", "b", "c2c", "t", "#D7261E", 1], ["c2c", "b", "c2d", "t", "#5B8DEF", 0], ["c2d", "b", "pain2", "t", "#5B8DEF", 0], ["banner", "b", "p3", "t", "#D7261E", 1], ["p3", "b", "c3a", "t", "#D7261E", 1], ["c3a", "b", "c3b", "t", "#D7261E", 1], ["c3b", "b", "c3c", "t", "#D7261E", 1], ["c3c", "b", "c3d", "t", "#5B8DEF", 0], ["c3d", "b", "c3e", "t", "#5B8DEF", 0], ["c3e", "b", "pain2", "t", "#5B8DEF", 0], ["banner", "b", "p4", "t", "#D7261E", 1], ["p4", "b", "c4a", "t", "#D7261E", 1], ["c4a", "b", "c4b", "t", "#D7261E", 1], ["c4b", "b", "c4c", "t", "#D7261E", 1], ["c4c", "b", "bonus", "t", "#D7261E", 1], ["bon", "b", "pain2", "t", "#5B8DEF", 0]], M=document.getElementById('map'), m=M.getBoundingClientRect();
 const ns='http://www.w3.org/2000/svg', sv=document.createElementNS(ns,'svg');
@@ -141,18 +143,22 @@ function flyTo(r,pad=80,dur=650){const vw=vp.clientWidth,vh=vp.clientHeight;cons
  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
  (function step(now){const k=Math.min(1,(now-t0)/dur),e=ease(k);s=s0+(ts-s0)*e;x=x0+(tx-x0)*e;y=y0+(ty-y0)*e;apply();if(k<1)anim=requestAnimationFrame(step);})(t0);}
 function fit(){flyTo({l:0,t:0,w:W,h:H},40);}
+// Trackpad: 2 Finger = verschieben, Pinch = zoomen · Maus: Rad = zoomen
 vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect();
- if(e.ctrlKey||Math.abs(e.deltaY)>=50&&e.deltaX===0) zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?0.01:0.0015)),e.clientX-r.left,e.clientY-r.top);
+ const mouse=e.deltaMode===1||(e.deltaX===0&&Number.isInteger(e.deltaY)&&Math.abs(e.wheelDeltaY||0)>=120&&(e.wheelDeltaY%120===0));
+ if(e.ctrlKey) zoomAt(Math.exp(-Math.max(-50,Math.min(50,e.deltaY))*0.01),e.clientX-r.left,e.clientY-r.top);
+ else if(mouse) zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top);
  else {x-=e.deltaX;y-=e.deltaY;apply();}},{passive:false});
-let drag=null; vp.addEventListener('contextmenu',e=>e.preventDefault()); vp.addEventListener('pointerdown',e=>{if(e.button!==2||e.target.closest('.ui'))return;e.preventDefault();drag={x:e.clientX,y:e.clientY,ox:x,oy:y,moved:0};vp.setPointerCapture(e.pointerId);vp.classList.add('grab');});
-vp.addEventListener('pointermove',e=>{if(!drag)return;x=drag.ox+e.clientX-drag.x;y=drag.oy+e.clientY-drag.y;drag.moved=Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y);apply();});
-vp.addEventListener('pointerup',e=>{drag=null;vp.classList.remove('grab');});
+let drag=null; vp.addEventListener('contextmenu',e=>e.preventDefault()); let space=false;document.addEventListener('keydown',e=>{if(e.code==='Space'&&!(document.activeElement&&document.activeElement.isContentEditable)){space=true;vp.classList.add('panready');e.preventDefault();}});document.addEventListener('keyup',e=>{if(e.code==='Space'){space=false;vp.classList.remove('panready');}});
+vp.addEventListener('pointerdown',e=>{const pan=e.button===2||e.button===1||(e.button===0&&(space||e.ctrlKey));if(!pan||e.target.closest('.ui'))return;e.preventDefault();e.stopImmediatePropagation();drag={x:e.clientX,y:e.clientY,ox:x,oy:y,moved:0};vp.setPointerCapture(e.pointerId);vp.classList.add('grab');},true);
+vp.addEventListener('pointermove',e=>{if(!drag)return;e.stopImmediatePropagation();x=drag.ox+e.clientX-drag.x;y=drag.oy+e.clientY-drag.y;drag.moved=Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y);apply();},true);
+vp.addEventListener('pointerup',e=>{if(!drag)return;e.stopImmediatePropagation();drag=null;vp.classList.remove('grab');},true);
 vp.addEventListener('dblclick',e=>{if(typeof mode!=='undefined'&&mode==='edit')return;const t=(document.elementFromPoint(e.clientX,e.clientY)||e.target).closest('.stn,.cp,#start,#banner,#journey,#bonus,#pain2,.abox');if(t)flyTo(rectOf(t));});
 const SECS=[...document.querySelectorAll('[data-nav]')].map(el=>({el,name:el.dataset.nav}));
 let cur=-1; function go(i){cur=Math.max(0,Math.min(SECS.length-1,i));flyTo(rectOf(SECS[cur].el));setActive&&setActive(cur);}
 document.addEventListener('keydown',e=>{if(e.key==='+'||e.key==='=')zoomAt(1.25,vp.clientWidth/2,vp.clientHeight/2);
  if(e.key==='-')zoomAt(0.8,vp.clientWidth/2,vp.clientHeight/2); if(e.key==='0'||e.key==='f')fit();
- if(e.key==='ArrowRight'||e.key==='ArrowDown'||e.key===' '){e.preventDefault();go(cur+1);} if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();go(cur-1);}});
+ if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();go(cur+1);} if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();go(cur-1);}});
 window.zoomIn=()=>zoomAt(1.25,vp.clientWidth/2,vp.clientHeight/2); window.zoomOut=()=>zoomAt(0.8,vp.clientWidth/2,vp.clientHeight/2); window.fit=fit; window.go=go;
 function onView(){const z=document.getElementById('zl');if(z)z.textContent=Math.round(s*100)+'%';}
 function setActive(){}
